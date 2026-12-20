@@ -53,14 +53,9 @@ h2 { font-size: clamp(2.55rem, 5vw, 4.25rem); line-height: 1; }
 .section { padding-block: clamp(3rem, 7vw, 6rem); }
 .split { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(1.5rem, 6vw, 6rem); }
 .prose p + p { margin-top: 1rem; }
-.prose, .priorities p { color: var(--muted); }
+.prose { color: var(--muted); }
 .source { display: inline-block; color: #194d78; margin-top: 1rem; }
 .tinted { background: #efede5; }
-.priorities { display: grid; grid-template-columns: repeat(6, 1fr); gap: .9rem; list-style: none; padding: 0; margin: 2rem 0 .4rem; counter-reset: priority; }
-.priorities li { grid-column: span 2; background: var(--paper); border: 1px solid var(--line); border-top: 3px solid #266653; padding: 1.2rem; counter-increment: priority; }
-.priorities li:nth-last-child(-n+2) { grid-column: span 3; }
-.priorities li::before { content: '0' counter(priority); display: block; color: #266653; font-weight: 800; font-size: .8rem; margin-bottom: .65rem; }
-.priorities h3 { font-size: 1.15rem; line-height: 1.3; margin-bottom: .5rem; }
 .declaration { align-items: center; }
 .declaration img { width: min(100%, 375px); height: auto; border-radius: .35rem; justify-self: center; }
 blockquote { margin: 1.4rem 0 0; padding-left: 1rem; border-left: 3px solid #b78128; font: italic 1.35rem/1.4 Georgia, serif; }
@@ -78,10 +73,15 @@ blockquote { margin: 1.4rem 0 0; padding-left: 1rem; border-left: 3px solid #b78
   .wrap { width: calc(100% - 2rem); }
   .top { align-items: flex-start; flex-direction: column; }
   nav { column-gap: 1.1rem; row-gap: .3rem; }
-  .hero-grid, .split, .priorities { grid-template-columns: 1fr; }
+  .hero-grid, .split { grid-template-columns: 1fr; }
   h1 { font-size: clamp(3.8rem, 14vw, 5rem); }
   .portrait { width: min(100%, 300px); justify-self: center; }
 }
+
+.priorities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 0; margin: 2rem 0 .4rem; list-style: none; }
+.priorities li { overflow: hidden; border: 1px solid var(--line); border-radius: .5rem; }
+.priorities img { display: block; width: 100%; height: auto; }
+@media (max-width: 680px) { .priorities { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -118,13 +118,13 @@ blockquote { margin: 1.4rem 0 0; padding-left: 1rem; border-left: 3px solid #b78
     <section id="agenda" class="tinted" aria-labelledby="agenda-title">
       <div class="wrap section">
         <p class="kicker">Manifesto</p><h2 id="agenda-title">Five priorities for<br>Lower Fulladu West</h2>
-        <ol class="priorities">
-          <li><h3>Agriculture and food security</h3><p>Support modern farming, improve irrigation and help farmers reach markets.</p></li>
-          <li><h3>Roads and connectivity</h3><p>Upgrade rural and feeder roads so communities can reach markets, services and other opportunities more easily.</p></li>
-          <li><h3>Youth employment</h3><p>Invest in skills training, entrepreneurship and access to finance to help young people find or create jobs.</p></li>
-          <li><h3>Healthcare access</h3><p>Strengthen health facilities and improve access to quality care.</p></li>
-          <li><h3>Quality education</h3><p>Build and equip schools, support teachers and expand access to quality education.</p></li>
-        </ol>
+        <ul class="priorities" role="list">
+          <li><img src="assets/priorities/agriculture.webp" width="960" height="780" loading="lazy" alt="Agriculture and food security. Support modern farming, improve irrigation and help farmers reach markets."></li>
+          <li><img src="assets/priorities/roads.webp" width="960" height="780" loading="lazy" alt="Roads and connectivity. Upgrade rural and feeder roads so communities can reach markets, services and other opportunities more easily."></li>
+          <li><img src="assets/priorities/youth.webp" width="960" height="780" loading="lazy" alt="Youth employment. Invest in skills training, entrepreneurship and access to finance to help young people find or create jobs."></li>
+          <li><img src="assets/priorities/healthcare.webp" width="960" height="780" loading="lazy" alt="Healthcare access. Strengthen health facilities and improve access to quality care."></li>
+          <li><img src="assets/priorities/education.webp" width="960" height="780" loading="lazy" alt="Quality education. Build and equip schools, support teachers and expand access to quality education."></li>
+        </ul>
         <a class="source" href="assets/manifesto.webp" download>Download the manifesto poster <span aria-hidden="true">↗</span></a>
       </div>
     </section>
